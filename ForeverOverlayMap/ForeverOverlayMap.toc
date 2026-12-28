@@ -1,7 +1,7 @@
-## Interface: 16001
+## Interface: 16001, 16002
 ## Title: Forever Overlay Map
 ## Notes: The map drawn see-through over the game. Both continents, cities, dungeons and raids.
-## Version: 0.7.14
+## Version: 0.7.15
 ## X-License: GPL-3.0
 ## SavedVariables: ForeverOverlayMapDB
 ## AddonCompartmentFunc: ForeverOverlayMap_Options

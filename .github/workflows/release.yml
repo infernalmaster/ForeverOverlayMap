@@ -1,6 +1,6 @@
 # A tag such as v0.7.13 makes a release with ForeverOverlayMap.zip, ready for Interface/AddOns and CurseForge,
 # and update-from-<the version before>.zip with only the changed files.
-# The tag's message becomes the text of the release.
+# The tag's message becomes the text of the release. The same zip then goes to CurseForge.
 name: Release
 on:
   push:
@@ -41,3 +41,32 @@ jobs:
           git fetch -q --force origin "refs/tags/$TAG:refs/tags/$TAG"
           shopt -s nullglob
           gh release create "$TAG" ForeverOverlayMap.zip update-from-*.zip --verify-tag --title "Forever Overlay Map ${TAG#v}" --notes-from-tag
+  curseforge: # a job of its own, so that it can be run again without making the release again
+    needs: release
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      PROJECT: "1911271"
+      GAME: "88568" # WoW Forever among CurseForge's kinds of game versions
+    steps:
+      - name: Upload to CurseForge
+        shell: bash
+        run: |
+          api=https://wow.curseforge.com/api
+          gh release download "$TAG" -p ForeverOverlayMap.zip
+          gh release view "$TAG" --json body -q .body > changes.md
+          wanted=$(unzip -p ForeverOverlayMap.zip ForeverOverlayMap/ForeverOverlayMap.toc | sed -n 's/^## Interface: *//p' | tr -d '\r ')
+          curl -sS --fail-with-body -m 60 -H "X-Api-Token: $CF_API_TOKEN" "$api/game/versions" > versions.json
+          jq --arg wanted "$wanted" --argjson game "$GAME" --arg name "${TAG#v}" --rawfile changes changes.md '
+            ($wanted | split(",")) as $w
+            | [.[] | select(.gameVersionTypeID == $game and (.apiVersion | IN($w[])))] as $v
+            | if ($w - [$v[].apiVersion]) != [] then error("CurseForge does not know all of the interfaces \($wanted)") else . end
+            | {changelog: $changes, changelogType: "markdown", displayName: $name, releaseType: "release", gameVersions: [$v[].id]}' versions.json > metadata.json
+          cat metadata.json
+          curl -sS --fail-with-body -m 600 -H "X-Api-Token: $CF_API_TOKEN" -F "metadata=<metadata.json" -F "file=@ForeverOverlayMap.zip" "$api/projects/$PROJECT/upload-file"

@@ -40,7 +40,7 @@ To install it by hand, download `ForeverOverlayMap.zip` from [Releases](https://
 
 A release also has a small `update-from-….zip` with only the changed files. If you have exactly the version in its name, unpack it over your `ForeverOverlayMap` folder, without deleting it.
 
-Made for client 1.60.1 (interface 16001). Unpacked, the addon takes about 330 MB on the disk.
+Made for clients 1.60.1 and 1.60.2 (interface 16001 and 16002). Unpacked, the addon takes about 330 MB on the disk.
 
 ## Use
 
