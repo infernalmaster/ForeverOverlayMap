@@ -235,15 +235,15 @@ local function Build()
   y = -44
   Text(win, "Opacity", "GameFontNormal"):SetPoint("TOPLEFT", W + 160, y)
   y = y - 20
-  for _, m in ipairs({ { "Place names", "names", "name" }, { "Icons", "icons", "icon" }, { "Arrow", nil, "arrow" } }) do
+  for _, m in ipairs({ { "Place names", "names", "name" }, { "Icons", "icons", "icon" }, { "Waypoint, quest", nil, "goal" }, { "Arrow", nil, "arrow" } }) do
     local on, alpha, color = m[2], m[3] .. "Alpha", m[3] .. "Color"
     if on then
       Check(win, m[1], function() return ns.db[on] end, function(v) ns.db[on] = v ns.Refresh() end):SetPoint("TOPLEFT", left, y)
     else Text(win, m[1]):SetPoint("TOPLEFT", left + 26, y - 6) end
     local s = Slider(win, "", 0, 1, function() return ns.db[alpha] end, function(v) ns.db[alpha] = v ns.Remark() end, Percent)
     s:SetPoint("TOPLEFT", W + 160, y - 4)
-    local c = Swatch(win, function() return ns.db[color] end, function(v) ns.db[color] = v ns.Remark() end)
-    c:SetPoint("TOPLEFT", W + 130, y - 2)
+    local c = m[3] ~= "goal" and Swatch(win, function() return ns.db[color] end, function(v) ns.db[color] = v ns.Remark() end)
+    if c then c:SetPoint("TOPLEFT", W + 130, y - 2) end
     if on == "icons" then parts[#parts + 1] = function() c:SetShown(ns.db.iconSet == "line") end end
     y = y - 27
   end
@@ -259,7 +259,7 @@ local function Build()
   local has, n = {}, 0
   for _, s in pairs(ns.spaces) do for k in pairs(s.icons) do has[k] = true end end
   for _, k in ipairs(ns.kinds) do
-    if has[k.key] then
+    if has[k.key] or k.goal then
       local c = Check(win, nil, function() return ns.db.kinds[k.key] end, function(v) ns.db.kinds[k.key] = v ns.Refresh() end)
       c:SetPoint("TOPLEFT", left + n % 2 * 200, y - math.floor(n / 2) * 25)
       local pic = win:CreateTexture(nil, "ARTWORK")
@@ -271,6 +271,8 @@ local function Build()
   end
   y = y - math.ceil(n / 2) * 25
   Check(win, "Outside cities only flight masters and innkeepers", function() return ns.db.few end, function(v) ns.db.few = v ns.Refresh() end):SetPoint("TOPLEFT", left, y)
+  y = y - 25
+  Check(win, "All trainers, not only of your class and professions", function() return ns.db.allTrainers end, function(v) ns.db.allTrainers = v ns.Refresh() end):SetPoint("TOPLEFT", left, y)
   y = y - 25 - 12
 
   Text(win, "How the map lies", "GameFontNormal"):SetPoint("TOPLEFT", left, y)

@@ -162,6 +162,12 @@ end
 local LOOK = { 0, .7, -.7, 1.4, -1.4, 2.1, -2.1, math.pi } -- where to look for the camera, from the facing
 
 function cam.Rest() GiveBack() lost, holds = 0, 0 end
+-- What the player has chosen themselves, also while the marker is ours: their waypoint, the quest they follow.
+function cam.Own()
+  if mine then return saved.point, saved.kind == Enum.SuperTrackingType.Quest and saved.a ~= 0 and saved.a or nil end
+  local id = C_SuperTrack and Kind and Kind() == Enum.SuperTrackingType.Quest and C_SuperTrack.GetSuperTrackedQuestID()
+  return C_Map.GetUserWaypoint and C_Map.GetUserWaypoint(), id and id ~= 0 and id or nil
+end
 cam.Borrow, cam.GiveBack = Borrow, GiveBack  -- for Locate.lua, which uses the same marker in dungeons
 function cam.Take(h, p)                      -- there it finds the camera too
   cam.yaw, cam.pitch, cam.eye = Turn(h), math.max(LOW, math.min(STEEP, p or USUAL)), Eye()

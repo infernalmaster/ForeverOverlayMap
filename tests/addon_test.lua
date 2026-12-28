@@ -99,7 +99,7 @@ UiMapPoint = { CreateFromCoordinates = function(m, x, y) return { m, x, y } end 
 local BOX = { -9000, 3000, 7000 } -- north, west of the corner; size
 C_Map.GetWorldPosFromMapPos = function(_, v) return 0, { x = BOX[1] + BOX[3] - v.y * BOX[3], y = BOX[2] - v.x * BOX[3] } end
 C_Map.CanSetUserWaypointOnMap = function() return true end C_Map.GetMapInfo = function() end
-Marked = 0 C_Map.SetUserWaypoint = function(p) wp = p Marked = Marked + 1 end C_Map.GetUserWaypoint = function() return wp end C_Map.ClearUserWaypoint = function() wp = nil end
+Marked = 0 C_Map.SetUserWaypoint = function(p) wp = p Marked = Marked + 1 end C_Map.GetUserWaypoint = function() if wp then wp.uiMapID, wp.position = wp[1], { x = wp[2], y = wp[3] } end return wp end C_Map.ClearUserWaypoint = function() wp = nil end
 C_SuperTrack = { GetHighestPrioritySuperTrackingType = function() return follow and follow[1] end, GetSuperTrackedQuestID = function() return follow[2] end,
   SetSuperTrackedUserWaypoint = function(v) if v then follow = { 1 } elseif follow and follow[1] == 1 then follow = nil end end, SetSuperTrackedQuestID = function(q) follow = { 0, q } end,
   SetSuperTrackedMapPin = function(t, id) follow = { 6, t, id } end, GetSuperTrackedMapPin = function() if follow and follow[1] == 6 then return follow[2], follow[3] end end,
@@ -133,6 +133,10 @@ local function DrawPin() -- a flight master far away, from where the character s
   local deep, up, f = along * math.cos(p) - z * math.sin(p), along * math.sin(p) + z * math.cos(p), UH / 2 / math.tan(math.rad(52.98 / 2))
   if deep < 1 then return end local x, y = UW / 2 + f * side / deep + (math.random() - .5) * .6, UH / 2 + f * up / deep + (math.random() - .5) * .6
   navok = x > 0 and x < UW and y > 0 and y < UH navx, navy = x * US, y * US end
+Class, Skills = "MAGE", { nil, 12, nil, nil, 14 } function UnitClass() return "x", Class end function GetProfessions() return Skills[1], Skills[2], Skills[3], Skills[4], Skills[5] end
+function GetProfessionInfo(i) if i == 12 then return "Alchimie", 1, 1, 75, 1, 1, 171 end assert(i == 14) return "Cooking", 1, 1, 75, 1, 1, 185 end -- in another language too
+Quests = {} C_QuestLog = { GetQuestsOnMap = function() local r = {} for id, q in pairs(Quests) do if q[1] then r[#r + 1] = { questID = id, x = q[1], y = q[2] } end end return r end,
+  IsComplete = function(id) return Quests[id] and Quests[id].done or false end, ReadyForTurnIn = function() return nil end, GetNextWaypoint = function(id) local q = Quests[id] if q and q.way then return 1426, q.way[1], q.way[2] end end }
 local ns = {} NS = ns
 for f in io.open(dir .. "/ForeverOverlayMap.toc"):read "*a":gmatch "[^\r\n]+" do if f:match "%.lua$" then assert(loadfile(dir .. "/" .. f))("ForeverOverlayMap", ns) end end
 local driver for _, o in ipairs(all) do if o.scripts.OnUpdate then driver = o end end
@@ -285,6 +289,43 @@ do -- out of the cities only flight masters and innkeepers
   local s, few = At(1429) for k in pairs(s) do assert(k == "flight" or k == "inn", "out of the city: " .. k) end assert(few > 0)
   local s, many = At(1453) assert(s.vendor or s.repair or s.mail) assert(many > few) ns.db.few = false local _, free = At(1429) assert(free == many) ns.db.few = true ns.Refresh() assert(select(2, Kinds()) == few)
   print("icons out of the city", few, "in it", many) ns.SetZoom("out", 2.4) Stand("dm", K[1], K[2]) end
+do -- trainers: only of one's own class and professions, or all
+  local real, had = ns.Picture, {} ns.Picture = function(t, k, s) t.shows = k return real(t, k, s) end
+  local function Seen() local n = { class = 0, profession = 0 } ns.Refresh() for _, o in ipairs(all) do if n[o.shows] and o.on == nil and o.points.CENTER and Vis(o) then n[o.shows] = n[o.shows] + 1 end end return n end
+  for _, o in ipairs(all) do if o.scripts.OnEvent and o ~= driver then had[#had + 1] = o end end
+  local function Learn(c, p) Class, Skills = c, p for _, o in ipairs(had) do if o.scripts.OnEvent then pcall(o.scripts.OnEvent, o, "SKILL_LINES_CHANGED") end end end
+  Learn("MAGE", { nil, 12, nil, nil, 14 }) local n, own = 0, 0 for _, s in pairs(ns.spaces) do for _, k in ipairs { "class", "profession" } do for _, i in ipairs(s.icons[k] or {}) do n = n + 1
+    local want = i.c == "MAGE" or i.c == "Alchemy" or i.c == "Cooking" assert(ns.Taught(i) == want, tostring(i.c)) if want then own = own + 1 end end end end
+  assert(own > 0) Learn("HUNTER", {}) for _, i in ipairs(ns.spaces["if"].icons.profession) do assert(not ns.Taught(i)) end for _, i in ipairs(ns.spaces["if"].icons.class) do assert(ns.Taught(i) == (i.c == "HUNTER")) end
+  ns.db.allTrainers = true for _, s in pairs(ns.spaces) do for _, k in ipairs { "class", "profession" } do for _, i in ipairs(s.icons[k] or {}) do assert(ns.Taught(i)) end end end
+  assert(ns.Taught { k = "mail" }) ns.db.allTrainers = false assert(ns.Taught { k = "mail" }) Learn("MAGE", { nil, 12, nil, nil, 14 }) ns.Picture = real print("trainers: of all", n, "own of a mage, alchemist and cook", own) end
+do -- the waypoint and the quest followed: in their place if in view, else at the edge with a pointer the right way
+  local function Go(n) for _ = 1, n or 40 do driver.scripts.OnUpdate(driver, 1 / 60) end end
+  local function Pics() local r = {} for _, o in ipairs(all) do local k = o.kind == "tex" and o.tex and o.parent.flevel == 4 and (o.tex:find "pointer$" and "pointer" or KindOf(o.tex)) if k and Vis(o) then local l, b, w, h = Rect(o) assert(not r[k] or k == "pointer" or k == "dots", "twice " .. k) r[k] = { l + w / 2 - UW / 2, b + h / 2 - UH / 2 - (ns.db.lie == "camera" and 0 or ns.db.shift * UH), o.rot } r.n = (r.n or 0) + 1 end end return r end
+  local function On(north, west) return (BOX[2] - west) / BOX[3], (BOX[1] + BOX[3] - north) / BOX[3] end -- a place in the world, on the stand-in's map
+  ns.db.iconSet, ns.db.size, ns.db.icons = "game", 1, true ns.Lie("flat") ns.db.turn = false ns.SetZoom("out", 2.4) Stand("dm", K[1], K[2]) facing = 1 wp, follow, Quests = nil, nil, {} Go() assert(not Pics().n)
+  local zoom = 2.4 * SH / 1756 * 768 / SH / US -- points a yard
+  local x, y = On(me[1] + 50, me[2] - 80) wp = { 1426, x, y } Go() local p = Pics() assert(p.n == 1 and math.abs(p.waypoint[1] - 80 * zoom) < 1.1 and math.abs(p.waypoint[2] - 50 * zoom) < 1.1, "the waypoint is not in its place")
+  x, y = On(me[1] - 900, me[2] - 900) Quests[5] = { x, y } Go() assert(Pics().n == 1, "a quest not followed is shown") follow = { 0, 5 } Go() p = Pics() assert(p.n == 4 or os.getenv "NOATLAS" and p.n == 3) assert(p.todo and p.pointer and (os.getenv "NOATLAS" or p.dots))
+  local function Edge(q) return (q[1] / (UW / 2 * .71)) ^ 2 + (q[2] / (UH / 2 * .62)) ^ 2 end assert(math.abs(Edge(p.todo) - 1) < 1e-6 and math.abs(p.todo[1] + p.todo[2]) < 1e-6 and p.todo[1] > 0) assert(math.abs(p.pointer[3] + .75 * math.pi) < 1e-6 and p.pointer[1] > p.todo[1] and p.pointer[2] < p.todo[2])
+  do -- their own opacity, at once; at first a little stronger than the icons; it leaves the icons alone
+    local function Strength() for _, o in ipairs(all) do if o.kind == "tex" and o.tex and o.parent.flevel == 4 and Vis(o) and KindOf(o.tex) == "todo" then return Alpha(o) end end end
+    local was, icon = ns.db.goalAlpha, ns.db.iconAlpha ns.db.goalAlpha = .3 ns.Remark() assert(math.abs(Strength() - .3) < 1e-9) ns.db.iconAlpha = .1 ns.Remark() assert(math.abs(Strength() - .3) < 1e-9)
+    ns.db.goalAlpha, ns.db.iconAlpha = nil, .5 ns.Load() assert(ns.db.goalAlpha == .7) ns.db.goalAlpha, ns.db.iconAlpha = nil, .95 ns.Load() assert(ns.db.goalAlpha == 1) ns.db.goalAlpha = 0 ns.Load() assert(ns.db.goalAlpha == 0) ns.db.goalAlpha, ns.db.iconAlpha = .7, .5 ns.Refresh() assert(math.abs(Strength() - .7) < 1e-9) Dump("goals-flat") ns.db.iconAlpha = icon ns.Refresh() end
+  Quests[5].done = true Go() p = Pics() assert(p.quest and not p.todo and not p.dots) Quests[5].done = nil Quests[5][1] = nil Go(200) assert(Pics().n == 1) Quests[5].way = { x, y } Go(200) assert(Pics().todo, "the way to it is not shown") Quests[5][1] = x
+  -- it rides with the map, by whole pixels
+  local px, at = SH / UH, Pics().waypoint for i = 1, 100 do me[2] = me[2] - .0731 driver.scripts.OnUpdate(driver, 1 / 60) end local q = Pics().waypoint local d = (q[1] - at[1]) * px assert(d < -3 and math.abs(d - math.floor(d + .5)) < 1e-6 and q[2] == at[2])
+  local function Move(t, f) local was, worst = nil, 0 for i = 1, t do f(i) driver.scripts.OnUpdate(driver, 1 / 60) Draw() local z = Pics() if was and z.waypoint and was.waypoint then worst = math.max(worst, math.abs(z.waypoint[1] - was.waypoint[1]) + math.abs(z.waypoint[2] - was.waypoint[2])) end was = z end return worst end
+  -- walking away it goes to the edge without a leap; round it, in every way the map lies, it is always in the view
+  local leap = Move(900, function() me[2] = me[2] + .5 end) assert(Pics().pointer and leap < 4, "leaps by " .. leap)
+  for _, lie in ipairs { "flat", "fixed", "camera" } do ns.db.often = 1e4 ns.Lie(lie) ns.db.turn = true ns.Refresh() for _, pitch in ipairs { .15, .5, 1.4 } do for _, h in ipairs { -.3, 0, .3 } do ns.db.height = h ns.Refresh() Eyes.pitch = pitch Mouse = true
+    for i = 1, 120 do facing = i / 120 * 6.28 Eyes.yaw = facing driver.scripts.OnUpdate(driver, 1 / 60) Draw() local z = Pics() if i > 60 then assert(z.waypoint and z.todo, lie .. ": lost") for _, k in ipairs { "waypoint", "todo" } do assert(Edge(z[k]) < 1.01, lie .. ": out of the view") end end end end end
+    ns.db.height = 0 Mouse = false end
+  Eyes.pitch, facing = .5, 1 Eyes.yaw = 1 ns.Refresh() Mouse = true Go(1) for _ = 1, 100 do driver.scripts.OnUpdate(driver, 1 / 60) Draw() end Mouse = false Dump("goals-camera")
+  -- while the marker is ours the player's own are shown, not it
+  assert(wp and wp[1] == 1426) Mouse = true for i = 1, 90 do Eyes.yaw = Eyes.yaw + .02 driver.scripts.OnUpdate(driver, 1 / 60) Draw() end assert(ns.Camera.Own()[2] ~= nil and select(2, ns.Camera.Own()) == 5) Mouse = false for _ = 1, 90 do driver.scripts.OnUpdate(driver, 1 / 60) Draw() end assert(follow[2] == 5)
+  ns.Lie("flat") ns.db.turn = false ns.Refresh() ns.db.iconSet = "line" ns.Refresh() Go() p = Pics() assert(p.todo and p.waypoint and not p.dots) ns.db.iconSet = "game" ns.db.kinds.waypoint = false ns.Refresh() Go(1) assert(not Pics().waypoint and Pics().todo) ns.db.kinds.quest = false ns.Refresh() Go(1) assert(not Pics().n) ns.db.kinds.waypoint, ns.db.kinds.quest = true, true
+  me[3] = 1 Go() assert(not Pics().n, "of another continent") me[3] = 0 wp, follow, Quests = nil, nil, {} Go() assert(not Pics().n) print("waypoint and quest ok, at most", leap, "points a frame") ns.Refresh() Stand("dm", K[1], K[2]) end
 ns.db.often = 1e4 -- what follows looks at single frames
 -- turned, leaning, both: pictures, how many pieces, the time of a frame in motion
 ns.db.iconSet = "game" ns.db.nameAlpha, ns.db.iconAlpha, ns.db.nameColor, ns.db.iconColor = .95, .95, { 1, .89, .59 }, { 1, 1, 1 } ForeverOverlayMapWindow:Hide()

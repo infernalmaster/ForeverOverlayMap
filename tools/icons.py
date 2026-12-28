@@ -25,8 +25,12 @@ ICONS = {
  "boat": ("Boat", None, (190, 220, 245), "M12 84 L116 84 L98 112 L30 112 Z M60 14 L60 74 L22 74 C44 58 54 38 60 14 Z M70 24 C90 36 102 54 106 74 L70 74 Z", "M65 10 L65 84"),
  "zeppelin": ("Zeppelin", None, (245, 210, 170), "M8 48 C8 14 104 14 112 48 C104 82 8 82 8 48 Z M42 88 L86 88 L78 112 L50 112 Z", "M10 48 L111 48 M48 74 L48 88 M80 74 L80 88 M98 30 L120 16 L120 80 L98 66"),
  "boss": ("Boss", None, (255, 150, 130), "M64 12 C98 12 114 34 114 60 C114 76 106 84 94 90 L94 114 L34 114 L34 90 C22 84 14 76 14 60 C14 34 30 12 64 12 Z", "M44 52 A9 9 0 1 0 44 70 A9 9 0 1 0 44 52 M84 52 A9 9 0 1 0 84 70 A9 9 0 1 0 84 52 M64 76 L58 88 L70 88 Z M52 98 L52 114 M64 98 L64 114 M76 98 L76 114"),
+ "waypoint": ("Your waypoint", "Waypoint-MapPin-Tracked", (255, 214, 70), "M64 10 L118 64 L64 118 L10 64 Z", "M64 42 L86 64 L64 86 L42 64 Z"),
+ "quest": ("Finished quest", "crosshair_questturnin", (255, 214, 70), "M34 42 C32 -2 100 -2 98 40 C96 62 76 62 76 84 L52 84 C52 56 72 54 72 40 C72 26 58 28 58 44 Z M64 94 A13 13 0 1 0 64 120 A13 13 0 1 0 64 94 Z", ""),
+ "todo": ("Quest, not finished", "ui-questpoi-questnumber-supertracked", (255, 214, 70), "M64 12 A52 52 0 1 0 64 116 A52 52 0 1 0 64 12 Z", "M40 64 h.1 M64 64 h.1 M88 64 h.1"),
  "grave": ("Graveyard", "Navigation-Tombstone-Icon", (210, 215, 225), "M28 114 L28 50 C28 2 100 2 100 50 L100 114 Z", "M64 36 L64 84 M46 53 L82 53"),
 }
+# Art/pointer.tga, at the edge towards a goal: svg("M64 22 L108 100 L64 80 L20 100 Z", "", 64, fill=1, line=8, halo=1)
 ARROWS = {"a": ("M64 14 L102 108 L64 86 L26 108 Z", 0), "b": ("M64 14 L102 108 L64 86 L26 108 Z", .35), "c": ("M64 14 L102 108 L64 86 L26 108 Z", .8), "d": ("M64 22 L100 90 M64 22 L28 90", 0)}
 def svg(outer, inner, size, colour=(255, 255, 255), fill=.14, line=7, halo=.75):
     c = "rgb(%d,%d,%d)" % tuple(colour); st = 'fill="none" stroke-linejoin="round" stroke-linecap="round"'

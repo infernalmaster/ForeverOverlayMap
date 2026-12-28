@@ -1,6 +1,6 @@
 # Development notes
 
-What was built, how it works, and the problems solved on the way, up to version 0.7.12 (December 2026). All in-game observations are from client 1.60.1.
+What was built, how it works, and the problems solved on the way, up to version 0.7.14 (December 2026). All in-game observations are from client 1.60.1.
 
 Three kinds of evidence are kept apart here: **in game** means seen or measured in the real client, **stand-in** means the offline test described below, and **counted** means calculated from the data.
 
@@ -31,6 +31,16 @@ No game function tells an addon where the camera looks. The game does draw its w
 ### Finding the character in a dungeon (`Locate.lua`)
 
 `UnitPosition` gives nothing inside instances. The game still shows a marker for a followed flight master, even one far outside. The addon follows several in turn, unseen, and fits position, height and camera angles to where the markers appear: least squares to start, then a filter that tracks movement. The storey is chosen from the calculated height.
+
+### The waypoint and the tracked quest (`Goals.lua`)
+
+`C_Map.GetUserWaypoint` and `C_SuperTrack` tell what the player follows, `C_QuestLog.GetQuestsOnMap` where a quest is, `C_Map.GetWorldPosFromMapPos` turns that into world yards.
+
+- For an unfinished quest the game gives the place of its *work*, not of the character who takes it. So it is marked as on the game's own map (disc and dots), not with a grey question mark.
+- The zone's map is asked first, then the maps it is part of, then `GetNextWaypoint`, the next step of the way.
+- While the camera is measured the waypoint in the game is the addon's own. `Camera.Own()` tells what the player had chosen. For the same reason the events of waypoints are not used: it is looked twice a second.
+- Out of view a goal stands on an ellipse, where the straight way to it leaves. A straight line on the ground is straight on the screen too, so this also holds for a tilted map and for places behind the camera.
+- Their opacity is that of the frame they are in (`goalAlpha`), at first .2 more than that of the icons.
 
 ## Problems and solutions
 
@@ -115,12 +125,12 @@ The test is in `tests/`, the map-making scripts in `tools/` (see `tools/README.m
 - Regenerate `Masks.lua` if any tile changed.
 - Raise the version in `ForeverOverlayMap.toc`.
 - Say whether the update needs a restart (new pictures) or only `/reload`.
-- Push an annotated tag, for example `git tag -a v0.7.13` and `git push origin v0.7.13`. GitHub Actions checks the version and the Lua files, packs `ForeverOverlayMap.zip` and makes the release; the tag's message becomes its text.
+- Push an annotated tag, for example `git tag -a v0.7.13` and `git push origin v0.7.13`. GitHub Actions checks the version and the Lua files, packs `ForeverOverlayMap.zip` and, with `tools/update_zip.sh`, the files changed since the version before, and makes the release; the tag's message becomes its text.
 
 ## Open points
 
 - Whether the calculated place is right in real dungeons has not been confirmed in game.
 - `/fom cpu` has not been measured in game since 0.7.9.
-- Versions 0.7.12 and 0.7.13 have passed the offline tests; no in-game report yet. In 0.7.13, look at every coloured icon: is it there, and is its size right.
+- 0.7.13 was played outside dungeons and looked right. 0.7.14 has only passed the offline tests: whether `GetQuestsOnMap` answers before the world map was opened once, and the numbers of the professions, have to be seen in game.
 - Lava in the open world is still in the water layer.
 - Licensing of the borrowed places. Bosses, doors, lifts and portals come mostly from GPL-3.0 projects, which is why this one is under GPL-3.0 too. For NPCs, QuestieDB says to treat content without a clear licence as "all rights reserved", while its team is fine with reuse under GPLv3; ask them before a public release. The licence of Forever Dungeon Routes has not been checked.

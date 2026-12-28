@@ -27,6 +27,7 @@ ns.kinds = {
   { key = "boss", name = "Boss" }, { key = "boat", name = "Boat" }, { key = "zeppelin", name = "Zeppelin" }, { key = "portal", name = "Portal" }, { key = "lift", name = "Lift" }, { key = "class", name = "Class trainer" },
   { key = "profession", name = "Professions" }, { key = "vendor", name = "Vendor" },
   { key = "food", name = "Food and drink" }, { key = "reagent", name = "Reagents" },
+  { key = "waypoint", name = "Your waypoint", goal = true }, { key = "quest", name = "Tracked quest", goal = true }, -- these two: see Goals.lua
 }
 
 -- The coloured icons are the game's own pictures, asked of the game: no copies of them are in the addon. An atlas's name or
@@ -40,9 +41,13 @@ ns.game = {
   food = { 136457, 32, 32, 0, 0, 32, 32 }, reagent = { 136464, 32, 32, 3, 2, 29, 29 },
   dungeon = { "dungeon", 50, 50, 0, 0, 50, 50 }, portal = { "portalblue", 32, 32, 4, 9, 29, 32 }, lift = { "poi-door-up", 25, 24, 0, 0, 25, 24 },
   boat = { "flightmasterferry", 32, 32, 0, 3, 32, 29 }, boss = { "dungeonskull", 32, 32, 3, 1, 30, 30 },
+  -- a quest: finished; not finished, as the game marks the one followed: a disc and three dots on it
+  waypoint = { "Waypoint-MapPin-Tracked", 30, 30, 2, 2, 28, 28 }, quest = { "crosshair_questturnin_128", 128, 128, 31, 3, 103, 128 },
+  todo = { "UI-QuestPoi-QuestNumber-SuperTracked", 32, 32, 3, 3, 31, 31 }, dots = { "Quest-In-Progress-Icon-Brown", 32, 32, 9, 13, 23, 17 },
 }
 
 -- Gives a texture the icon of a kind, in a square with such a side: the game's, or our outline if that is chosen or the game has none.
+-- True: it is the game's.
 function ns.Picture(t, kind, side)
   local g = ns.db.iconSet == "game" and ns.game[kind]
   if g then
@@ -57,7 +62,7 @@ function ns.Picture(t, kind, side)
       t:SetTexture(file)
       t:SetTexCoord(l + g[4] * w, l + g[6] * w, u + g[5] * h, u + g[7] * h)
       t:SetSize((g[6] - g[4]) * k, (g[7] - g[5]) * k)
-      return
+      return true
     end
   end
   t:SetTexture(ns.ART .. "line\\" .. kind)
@@ -141,6 +146,8 @@ function ns.Load()
   db.often = db.often or 30                  -- 0.7.3: how often a leaning map is laid anew, times a second
   if db.fine == nil then db.fine = false end -- 0.7.8: a leaning map of tiles as small as a flat one's
   if db.few == nil then db.few = true end    -- 0.7.5: out of the cities only the icons of FEW, see Map.lua
+  if db.allTrainers == nil then db.allTrainers = false end -- 0.7.14: else only those of the character's class and professions
+  db.goalAlpha = db.goalAlpha or math.min(1, db.iconAlpha + .2) -- 0.7.14: the waypoint and the quest, a little stronger than the icons
   db.kinds = db.kinds or {}
   for _, k in ipairs(ns.kinds) do if db.kinds[k.key] == nil then db.kinds[k.key] = not k.off end end
   db.nameColor, db.iconColor = db.nameColor or { 1, .89, .59 }, db.iconColor or { 1, 1, 1 }

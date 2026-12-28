@@ -114,14 +114,14 @@ def words(p, zs):
                 a = {"x": q["u"] - p["u"], "y": q["v"] - p["v"]}; near = min((o for o in out if o["k"] < 3), key=lambda o: far(o, a)); near["k"] = 1 if far(near, a) < 130 else near["k"]
     out.sort(key=lambda o: (o["k"], -o.pop("_a")))
     ic = []; kind = {"vendors": "vendor", "ammunition": "vendor", "poisons": "vendor", "reagents": "reagent"}; feast = re.compile("Smokywood|Hallow|Supply Officer|Demon Trainer|Festival")
-    def add(k, q, side, near):
+    def add(k, q, side, near, c=None):                                   # c: whose trainer it is, a class, or of which profession
         x, y = q["u"] - p["u"], q["v"] - p["v"]
         if not (0 <= x < p["w"] and 0 <= y < p["h"]) or (open_ and p["world"] == 0 and k != "dungeon" and any(0 <= q["u"] - c[0] < c[2] and 0 <= q["v"] - c[1] < c[3] for c in INDOORS.values())): return
         for o in ic:                                                    # the same service close by: one icon in their middle
-            if o["k"] == k and o["s"] == side and np.hypot(o["x"] / o["n"] - x, o["y"] / o["n"] - y) < near: o["x"] += x; o["y"] += y; o["n"] += 1; return
-        ic.append({"k": k, "x": x, "y": y, "s": side, "n": 1})
+            if o["k"] == k and o["s"] == side and o.get("c") == c and np.hypot(o["x"] / o["n"] - x, o["y"] / o["n"] - y) < near: o["x"] += x; o["y"] += y; o["n"] += 1; return
+        ic.append({"k": k, "x": x, "y": y, "s": side, "n": 1} | ({"c": c} if c else {}))
     for q in S:
-        if not (q["icon"] == "vendors" and (not q["title"] or feast.search(q["title"]))): add(kind.get(q["icon"], q["icon"]), q, q.get("side") or "AH", 22)
+        if not (q["icon"] == "vendors" and (not q["title"] or feast.search(q["title"]))): add(kind.get(q["icon"], q["icon"]), q, q.get("side") or "AH", 22, q.get("trains") if q["icon"] in ("class", "profession") else None)
     done = set()
     for z in zs:
         for k, t in (("portals", "tram"), ("dungeon_doors", "dungeon"), ("lifts", "lift"), ("boats", "boat"), ("zeppelins", "zeppelin")):

@@ -19,6 +19,8 @@ Both continents, Zephras Isle, all six capital cities, dungeons, raids and battl
 - **North up or turning with you**, for the flat and tilted map.
 - **Dungeons, raids and battlegrounds:** 59 instances, a separate map for each storey.
 - **Icons:** flight masters, innkeepers, banks, mailboxes, trainers, vendors, bosses, portals and more. Each kind can be switched off; coloured or outlined.
+- **Your waypoint and the tracked quest** on the map, or at its edge with a pointer when they are out of view. A finished quest is a yellow question mark where you hand it in; an unfinished one is a disc with three dots where its work is. They have an opacity of their own.
+- **Your own trainers:** only those of your class and of the professions you have learned. One check in the settings shows all of them, weapon masters and riding trainers too.
 - **Ten ready styles**, or your own: colour, line and fill of every layer, opacity, zoom, map size.
 - **Separate settings** for outdoors and under a roof.
 
@@ -32,6 +34,8 @@ Download `ForeverOverlayMap.zip` from [Releases](https://github.com/infernalmast
 2. If you have an older version, delete its `ForeverOverlayMap` folder. Your settings are kept elsewhere.
 3. Put the `ForeverOverlayMap` folder into `_forever_/Interface/AddOns`.
 4. Start the game. `/reload` is not enough: the game does not see new picture files until it is restarted.
+
+A release also has a small `update-from-….zip` with only the changed files. If you have exactly the version in its name, unpack it over your `ForeverOverlayMap` folder, without deleting it.
 
 Made for client 1.60.1 (interface 16001). Unpacked, the addon takes about 330 MB on the disk.
 
@@ -58,6 +62,7 @@ The show/hide key can be chosen in the settings window. All keys are under **Opt
 - **A tilted map costs CPU.** It has to be laid out again many times a second. A flat map that keeps north up costs the least. To make a tilted one cheaper, zoom in, lower *Updates a second*, or leave *Finer tiles* off.
 - **By camera** and **dungeons** borrow the game's waypoint for moments at a time, because the game tells addons neither the camera's angles nor your place in a dungeon. Your own waypoint or followed quest is given back.
 - **In a dungeon** the place is calculated, not given by the game. It needs a view ahead: with the camera pointing steeply down, the last known place stays.
+- **The waypoint and the quest** are not shown in dungeons, nor when they are on another continent.
 - Lava in the open world is still coloured as water. In cities and dungeons, lava, water and slime are separate layers.
 
 ## Files
@@ -67,6 +72,7 @@ The show/hide key can be chosen in the settings window. All keys are under **Opt
 | `Map.lua` | drawing: tiles, tilt, names, icons, the main loop |
 | `Camera.lua` | finds the camera's heading and pitch |
 | `Locate.lua` | finds the character inside dungeons |
+| `Goals.lua` | the waypoint, the tracked quest, whose trainers are shown |
 | `Styles.lua` | layers, ready styles, saved settings |
 | `Options.lua` | settings window and slash commands |
 | `Button.lua` | minimap icon |

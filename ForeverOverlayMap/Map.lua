@@ -22,6 +22,7 @@ view:SetFrameLevel(0)
 view:EnableMouse(false)
 view:SetPoint("CENTER")
 view:Hide()
+ns.view, ns.laid = view, 0                   -- laid: how often the map was moved, for Goals.lua
 local dim = view:CreateTexture(nil, "BACKGROUND")
 dim:SetAllPoints()
 dim:SetColorTexture(.03, .04, .06, 1)
@@ -128,6 +129,32 @@ local function See(x, y)                     -- yards from the map's corner -> p
   local w = 1 + q * ST / eye
   if w < .25 then return end
   return p / w, (base + q * CT) / w, w
+end
+-- Where a goal is seen, points from the middle of the view; if that is not well within the view, where the way to it leaves an
+-- ellipse in the view, and that way's angle on the screen. The ellipse keeps clear of what the game has at the edges.
+local WIDE, HIGH = .71, .62                  -- its halves, parts of the view's
+function ns.Toward(u, v)                     -- yards east and south from the corner of the world
+  if not space then return end
+  local rx, ry = halfW * WIDE, halfH * HIGH
+  local a, b = (u - space.u - X) * scale, (Y - v + space.v) * scale
+  local p, q = a * C + b * S, b * C - a * S
+  local w = 1 + q * ST / eye
+  if w >= .25 then
+    local x, y = p / w, (base + q * CT) / w
+    if x * x / rx / rx + y * y / ry / ry <= 1 then
+      if slid or not bent then               -- it rides on the map, by whole pixels
+        a, b = (u - space.u - OX) * scale, (OY - v + space.v) * scale
+        x, y = pinX + Whole(a * C + b * S), pinY + Whole(b * C - a * S)
+      end
+      return x, y
+    end
+  end
+  q = q * (CT - base * ST / eye)             -- a straight way on the ground is straight on the screen: so it sets out
+  local from = math.max(-ry / 2, math.min(ry / 2, base))
+  local k, m, n = p * p / rx / rx + q * q / ry / ry, from * q / ry / ry, from * from / ry / ry - 1
+  if k == 0 then return end
+  local t = (math.sqrt(m * m - k * n) - m) / k
+  return t * p, from + t * q, math.atan2(q, p)
 end
 local function Angles()
   local db, cam = ns.db, ns.Camera
@@ -483,7 +510,7 @@ local function Marks()
     for _, kind in ipairs(ns.kinds) do
       if ns.db.kinds[kind.key] and (not few or FEW[kind.key]) then
         for _, i in ipairs(space.icons[kind.key] or {}) do
-          if In(i) and i.s:find(side, 1, true) then
+          if In(i) and i.s:find(side, 1, true) and ns.Taught(i) then
             n = n + 1
             local t = icons[n]
             if not t then
@@ -612,6 +639,7 @@ local function Paint()                       -- their colours; the game's own pi
   local c = ns.db.arrowColor
   arrow:SetVertexColor(c[1], c[2], c[3])
   arrow:SetAlpha(ns.db.arrowAlpha)
+  ns.goals:SetAlpha(ns.db.goalAlpha)
 end
 
 -- The whole -------------------------------------------------------------------
@@ -652,13 +680,15 @@ function ns.Refresh()                        -- a choice changed
   Room()
   Paint()                                    -- before Put: a colour sets the alpha too
   Put(true)
+  ns.laid = ns.laid + 1
+  ns.LookAgain()
 end
 function ns.Retint()                         -- only a strength or a colour did
   if not space then return end
   for _, t in pairs(live) do Tint(t) end
   dim:SetAlpha(ns.db[place].dim)
 end
-function ns.Remark()                         -- the same for names, icons and the arrow
+function ns.Remark()                         -- the same for names, icons, goals and the arrow
   if not space then return end
   Paint()
   Put()
@@ -719,7 +749,7 @@ hint:Hide()
 local searched = 0
 
 -- /fom cpu: what the addon does in ten seconds of play, and how long it takes.
-local parts = { "camera", "tiles", "leaning", "names" }
+local parts = { "camera", "tiles", "leaning", "names", "goals" }
 local function Timed(name, f)
   return function(...)
     if not watch then return f(...) end
@@ -791,7 +821,7 @@ local function Slid(may)
   lastAim = BA                               -- and is not forgotten
   return true
 end
-local function Laid() lastX, lastY, lastFacing, lastAim, lastCT, lastBase, lastST = X, Y, facing, aim, CT, base, ST end
+local function Laid() lastX, lastY, lastFacing, lastAim, lastCT, lastBase, lastST = X, Y, facing, aim, CT, base, ST ns.laid = ns.laid + 1 end
 -- At rest: the character and the camera have not moved for a second. Then the whole is looked at five times a second only.
 local REST, GLANCE = 1, .2
 local quiet, skipped = 0, 0                  -- seconds without a move; since the last look
@@ -821,8 +851,7 @@ driver:SetScript("OnEvent", function(_, event, name)
   elseif event == "ZONE_CHANGED_NEW_AREA" then sinceMap = 1
   else ns.Refresh() end
 end)
-driver:SetScript("OnUpdate", function(_, elapsed)
-  if not ns.db then return end
+local function Frame(elapsed)
   if watch then Watched(elapsed) end
   if not ns.db.shown then
     if view:IsShown() then view:Hide() end
@@ -922,6 +951,12 @@ driver:SetScript("OnUpdate", function(_, elapsed)
   if slid then                               -- they ride with the map: put anew when it was laid anew, or one made room
     if laid or again then Put(true) end
   elseif bent or again then Put() end
+end
+local Goals = Timed("goals", function(elapsed) ns.Goals(elapsed) end)
+driver:SetScript("OnUpdate", function(_, elapsed)
+  if not ns.db then return end
+  Frame(elapsed)
+  Goals(elapsed)
 end)
 
 -- For the keys, the slash command and the window ---------------------------------
