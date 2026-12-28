@@ -29,6 +29,42 @@ ns.kinds = {
   { key = "food", name = "Food and drink" }, { key = "reagent", name = "Reagents" },
 }
 
+-- The coloured icons are the game's own pictures, asked of the game: no copies of them are in the addon. An atlas's name or
+-- a file's number; its size; what of it is not empty: left, top, right, bottom. A kind not here has only our outline.
+ns.game = {
+  inn = { "crosshair_innkeeper_128", 128, 128, 4, 4, 125, 125 }, flight = { "crosshair_taxi_128", 128, 128, 13, 14, 123, 124 },
+  bank = { "crosshair_lootall_128", 128, 128, 23, 15, 127, 125 }, auction = { "auctioneer", 32, 32, 2, 2, 31, 31 },
+  mail = { "crosshair_mail_128", 128, 128, 17, 34, 126, 112 }, repair = { "crosshair_repairnpc_128", 128, 128, 12, 8, 120, 124 },
+  stable = { "crosshair_stablemaster_128", 128, 128, 0, 5, 122, 122 }, class = { "crosshair_trainer_128", 128, 128, 5, 17, 127, 124 },
+  profession = { "crosshair_workorders_128", 128, 128, 0, 7, 128, 128 }, vendor = { "crosshair_buy_128", 128, 128, 30, 9, 115, 124 },
+  food = { 136457, 32, 32, 0, 0, 32, 32 }, reagent = { 136464, 32, 32, 3, 2, 29, 29 },
+  dungeon = { "dungeon", 50, 50, 0, 0, 50, 50 }, portal = { "portalblue", 32, 32, 4, 9, 29, 32 }, lift = { "poi-door-up", 25, 24, 0, 0, 25, 24 },
+  boat = { "flightmasterferry", 32, 32, 0, 3, 32, 29 }, boss = { "dungeonskull", 32, 32, 3, 1, 30, 30 },
+}
+
+-- Gives a texture the icon of a kind, in a square with such a side: the game's, or our outline if that is chosen or the game has none.
+function ns.Picture(t, kind, side)
+  local g = ns.db.iconSet == "game" and ns.game[kind]
+  if g then
+    local file, l, r, u, d = g[1], 0, 1, 0, 1
+    if type(file) == "string" then
+      local a = C_Texture and C_Texture.GetAtlasInfo and C_Texture.GetAtlasInfo(file)
+      file = a and (a.file or a.filename)
+      if file then l, r, u, d = a.leftTexCoord, a.rightTexCoord, a.topTexCoord, a.bottomTexCoord end
+    end
+    if file then
+      local w, h, k = (r - l) / g[2], (d - u) / g[3], side * 60 / 64 / math.max(g[6] - g[4], g[7] - g[5])
+      t:SetTexture(file)
+      t:SetTexCoord(l + g[4] * w, l + g[6] * w, u + g[5] * h, u + g[7] * h)
+      t:SetSize((g[6] - g[4]) * k, (g[7] - g[5]) * k)
+      return
+    end
+  end
+  t:SetTexture(ns.ART .. "line\\" .. kind)
+  t:SetTexCoord(0, 1, 0, 1)
+  t:SetSize(side, side)
+end
+
 -- line, fill: strength, 0 to 1 (a pair: outdoors, indoors); white: how much white is in the lines, pale: in the fills;
 -- dim: the game darkened under the map; only: the one layer that is filled
 ns.styles = {

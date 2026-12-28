@@ -263,9 +263,8 @@ local function Build()
       local c = Check(win, nil, function() return ns.db.kinds[k.key] end, function(v) ns.db.kinds[k.key] = v ns.Refresh() end)
       c:SetPoint("TOPLEFT", left + n % 2 * 200, y - math.floor(n / 2) * 25)
       local pic = win:CreateTexture(nil, "ARTWORK")
-      pic:SetSize(20, 20)
-      pic:SetPoint("LEFT", c, "RIGHT", 2, 0)
-      parts[#parts + 1] = function() pic:SetTexture(ns.ART .. ns.db.iconSet .. "\\" .. k.key) end
+      pic:SetPoint("CENTER", c, "RIGHT", 12, 0)
+      parts[#parts + 1] = function() ns.Picture(pic, k.key, 20) end
       Text(win, k.name):SetPoint("LEFT", c, "RIGHT", 28, 0)
       n = n + 1
     end

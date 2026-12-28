@@ -5,6 +5,8 @@ from PIL import Image, ImageDraw, ImageFont, ImageEnhance
 D, A, S, P = map(pathlib.Path, sys.argv[1:5]); W, H = int(os.getenv("SW", 2704)), int(os.getenv("SH", 1756))
 @functools.lru_cache(900)
 def tex(name):
+    if name.startswith("game"):                # the game's own, taken out by tools/icons_peek.mjs to the folder ICONS
+        n = name.split("\\")[3]; return Image.open(pathlib.Path(os.environ["ICONS"]) / (f"track-{n}.png" if n.isdigit() else f"sheet-{n}.png")).convert("RGBA")
     f = A.joinpath(*name.split("\\")[3:])
     return Image.open(f if f.suffix == ".png" else f.with_suffix(".blp") if f.with_suffix(".blp").exists() else f.with_suffix(".tga")).convert("RGBA")
 font = functools.lru_cache(None)(lambda s: ImageFont.truetype("/System/Library/Fonts/Supplemental/Arial.ttf", s))

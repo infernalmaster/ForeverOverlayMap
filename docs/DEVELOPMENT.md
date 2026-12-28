@@ -90,6 +90,7 @@ On a tilted map, names still move one pixel at a time.
 - **The map ended in a straight line at sea.** The sea now fades out softly beyond the edge of the data (`Art/sea.png`).
 - **Ironforge's water looked like lava.** All liquids under a roof shared one layer. Lava, water and slime are now separate, with the type read from the game's files. Liquid type 15 means "look at each square", so it is read from there.
 - **Too many icons in the open world.** Outside cities only flight masters and innkeepers are shown by default.
+- **Coloured icons without copies.** Since 0.7.13 the coloured icons are drawn from the client: `C_Texture.GetAtlasInfo` gives the file and its corners, and only the part that is not empty is used, so they fill the same square as before. If the client lacks one, our outline is shown. Zeppelin and tram have no fitting picture in the interface atlases, so they are always outlines.
 - **Continents are too wide for exact numbers.** The canvas hangs from a point near the character instead of the map's corner.
 - **Lua 5.1 allows 60 upvalues a function.** LuaJIT does not complain, so a file can pass there and still fail to load in the game. Test under real Lua 5.1 as well.
 - **"45 KB of garbage a frame" was a false alarm.** It came from LuaJIT and the test itself. Under Lua 5.1 the addon leaves 3 to 7 KB a frame while the camera turns and under 1 KB while walking.
@@ -120,6 +121,6 @@ The test is in `tests/`, the map-making scripts in `tools/` (see `tools/README.m
 
 - Whether the calculated place is right in real dungeons has not been confirmed in game.
 - `/fom cpu` has not been measured in game since 0.7.9.
-- Version 0.7.12 has passed the offline tests; no in-game report yet.
+- Versions 0.7.12 and 0.7.13 have passed the offline tests; no in-game report yet. In 0.7.13, look at every coloured icon: is it there, and is its size right.
 - Lava in the open world is still in the water layer.
 - Licensing of the borrowed places. Bosses, doors, lifts and portals come mostly from GPL-3.0 projects, which is why this one is under GPL-3.0 too. For NPCs, QuestieDB says to treat content without a clear licence as "all rights reserved", while its team is fine with reuse under GPLv3; ask them before a public release. The licence of Forever Dungeon Routes has not been checked.

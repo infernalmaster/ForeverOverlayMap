@@ -47,12 +47,16 @@ function M:Hide() self.shown = false end
 function M:SetShown(v) assert(type(v) == "boolean") if v then self:Show() else self:Hide() end end
 function M:IsShown() return self.shown end
 function M:SetAlpha(a) assert(a >= 0 and a <= 1, a) self.alpha = a end
-function M:SetTexture(t) self.tex, self.color = t, nil
+function M:SetTexture(t) self.color = nil if type(t) == "number" then t = "game\\ForeverOverlayMap\\file\\" .. t end self.tex = t if t:find "^game" then return end
   local f = t:gsub("^Interface\\AddOns\\ForeverOverlayMap", dir):gsub("\\", "/")
   if f:sub(1, #dir) == dir then local h = io.open(f .. ".blp") or io.open(f .. ".tga") or f:find "png$" and io.open(f) assert(h, "no file " .. f) h:close() end end
 function M:SetColorTexture(r, g, b, a) self.tex, self.color = nil, { r, g, b, a or 1 } end
 -- as in the game, the alpha of the colour and the region's own are one number: whoever sets it last has the say
 function M:SetVertexColor(r, g, b, a) a = a or 1 assert(r and g and b and a >= 0 and a <= 1) self.tint, self.alpha = { r, g, b, 1 }, a end
+-- the game's own pictures: that of an atlas is a file of its own here. NOATLAS=1: the game has none
+C_Texture = { GetAtlasInfo = function(n) assert(type(n) == "string") if os.getenv "NOATLAS" then return end return { file = "game\\ForeverOverlayMap\\atlas\\" .. n, leftTexCoord = 0, rightTexCoord = 1, topTexCoord = 0, bottomTexCoord = 1 } end }
+local function KindOf(tex) if not tex then return end local own = tex:match "Art\\line\\(%a+)$" if own then return own end local n = tex:match "^game\\ForeverOverlayMap\\%a+\\(.+)$"
+  if n then for k, g in pairs(NS.game) do if tostring(g[1]) == n then return k end end error("unknown picture " .. n) end end
 function M:SetTexCoord(a, b, c, d) self.tc = { a, b, c, d } end
 function M:SetVertexOffset(i, x, y) assert(i >= 1 and i <= 4 and x == x and y == y) local v = self.vo if not v then v = { { 0, 0 }, { 0, 0 }, { 0, 0 }, { 0, 0 } } self.vo = v end v = v[i] v[1], v[2] = x, y end
 C_Timer = { After = function(_, f) f() end }
@@ -129,7 +133,7 @@ local function DrawPin() -- a flight master far away, from where the character s
   local deep, up, f = along * math.cos(p) - z * math.sin(p), along * math.sin(p) + z * math.cos(p), UH / 2 / math.tan(math.rad(52.98 / 2))
   if deep < 1 then return end local x, y = UW / 2 + f * side / deep + (math.random() - .5) * .6, UH / 2 + f * up / deep + (math.random() - .5) * .6
   navok = x > 0 and x < UW and y > 0 and y < UH navx, navy = x * US, y * US end
-local ns = {}
+local ns = {} NS = ns
 for f in io.open(dir .. "/ForeverOverlayMap.toc"):read "*a":gmatch "[^\r\n]+" do if f:match "%.lua$" then assert(loadfile(dir .. "/" .. f))("ForeverOverlayMap", ns) end end
 local driver for _, o in ipairs(all) do if o.scripts.OnUpdate then driver = o end end
 local function Tick(n) for _ = 1, n or 1 do driver.scripts.OnUpdate(driver, .6) end end
@@ -266,8 +270,15 @@ for _, o in ipairs(all) do if Vis(o) and o.parent and o.parent.parent and o.pare
   if o.kind == "text" then names = names + 1 assert(o.alpha <= .4 and o.tint[1] == .3)
   elseif o.kind == "tex" and o.layer == "ARTWORK" and o.tex and o.tex:find "Art" then icons = icons + 1 assert(o.alpha <= .6 and o.tint[2] == .5) end end end
 assert(names > 0 and icons > 0) print("names, icons recoloured", names, icons) ns.Changed() ForeverOverlayMapWindow:Show() Dump("marks")
+do -- every kind has a picture in both sets, of the right part of its file, not larger than its square
+  local was, set, info = ns.db.iconSet, ns.db.iconSet, C_Texture.GetAtlasInfo local t = CreateFrame("Frame", nil, UIParent):CreateTexture()
+  for _, s in ipairs { "game", "line" } do ns.db.iconSet = s for _, k in ipairs(ns.kinds) do ns.Picture(t, k.key, 28) assert(KindOf(t.tex) == k.key) assert(math.max(t.w, t.h) <= 28 and math.max(t.w, t.h) > 26, k.key)
+    assert((s == "game" and ns.game[k.key] ~= nil and not os.getenv "NOATLAS") == (t.tex:find "^game" ~= nil) or type(ns.game[k.key][1]) == "number") end end
+  if not os.getenv "NOATLAS" then ns.db.iconSet = "game" C_Texture.GetAtlasInfo = function() return { file = 1, leftTexCoord = .5, rightTexCoord = .75, topTexCoord = .25, bottomTexCoord = .5 } end
+    ns.Picture(t, "mail", 28) local c = t.tc assert(math.abs(c[1] - (.5 + 17 / 128 / 4)) < 1e-9 and math.abs(c[2] - (.5 + 126 / 128 / 4)) < 1e-9 and math.abs(c[3] - (.25 + 34 / 128 / 4)) < 1e-9 and math.abs(c[4] - (.25 + 112 / 128 / 4)) < 1e-9)
+    C_Texture.GetAtlasInfo = info end t.tex = nil t:Hide() t.parent:Hide() ns.db.iconSet = was end
 do -- out of the cities only flight masters and innkeepers
-  local function Kinds() local s, n = {}, 0 for _, o in ipairs(all) do local k = o.kind == "tex" and o.layer == "ARTWORK" and o.tex and o.tex:match "Art\\game\\(%a+)$" if k and Vis(o) and o.parent.parent ~= ForeverOverlayMapWindow and o.parent ~= ForeverOverlayMapWindow then s[k] = true n = n + 1 end end return s, n end
+  local function Kinds() local s, n = {}, 0 for _, o in ipairs(all) do local k = o.kind == "tex" and o.layer == "ARTWORK" and o.tex and KindOf(o.tex) if k and Vis(o) and o.parent.parent ~= ForeverOverlayMapWindow and o.parent ~= ForeverOverlayMapWindow then s[k] = true n = n + 1 end end return s, n end
   ForeverOverlayMapWindow:Hide() ns.db.iconSet = "game" ns.db.icons = true for k in pairs(ns.db.kinds) do ns.db.kinds[k] = true end
   local sw = Sp.ek local x, y = MID - 640 - sw.u, MID + 8850 - sw.v ns.SetZoom("out", .8)
   local function At(map) Stand("ek", x, y) me.map = map Tick(3) return Kinds() end
@@ -357,7 +368,7 @@ do -- a flat map that turns: walking moves it whole, and it lies as if laid anew
   local canvas for _, o in ipairs(all) do if o.ofLayer then canvas = o.parent break end end
   for _, how in ipairs { false, true } do ns.Lie("flat") ns.db.turn = how ns.SetZoom("out", 2.4) Stand("dm", K[1], K[2]) facing = 1 Go(30)
     local px, at, n, moved = SH / UH, {}, 0, 0
-    local function Each(f) for _, o in ipairs(all) do if o.parent == canvas and (o.kind == "text" or o.tex and o.tex:find "Art\\%a+\\") and o.points.CENTER and Vis(o) then local l, b, w, h = Rect(o) f(o, (l + w / 2) * px, (b + h / 2) * px)
+    local function Each(f) for _, o in ipairs(all) do if o.parent == canvas and (o.kind == "text" or KindOf(o.tex)) and o.points.CENTER and Vis(o) then local l, b, w, h = Rect(o) f(o, (l + w / 2) * px, (b + h / 2) * px)
       elseif o.ofLayer and Vis(o) then local l, b, w, h = Rect(o) local v = o.vo and o.vo[1] or { 0, 0 } f(o, (l + v[1]) * px, (b + h + v[2]) * px, o.gx and o.gx .. "," .. o.gy or tostring(o.file)) end end end -- and the map under them
     local tiles = 0 Each(function(o, x, y, tile) at[o] = { x, y, tile } if tile then tiles = tiles + 1 else n = n + 1 end end) assert(tiles > 3) assert(n > 3, "no names to look at")
     Go(200, function() me[2] = me[2] - .0731 me[1] = me[1] + .0417 local dx, dy

@@ -488,11 +488,10 @@ local function Marks()
             local t = icons[n]
             if not t then
               t = canvas:CreateTexture(nil, "ARTWORK")
-              t:SetSize(ICON, ICON)
               if t.SetSnapToPixelGrid then t:SetSnapToPixelGrid(false) t:SetTexelSnappingBias(0) end -- as the tiles: no leaps
               icons[n] = t
             end
-            t:SetTexture(PATH .. "Art\\" .. ns.db.iconSet .. "\\" .. i.k)
+            ns.Picture(t, i.k, ICON)
             marks[n] = { t, i.x, i.y, "icon", ICON - 4, ICON - 4, 0, 0, of = i, on = i.on }
           end
         end

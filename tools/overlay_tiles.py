@@ -134,14 +134,11 @@ def words(p, zs):
 def art():
     A = TO / "Art"; A.mkdir(exist_ok=True); one = np.ones((8, 8)); blp(A / "full.blp", one, one)
     y, x = np.mgrid[0:256, 0:256]; r = np.hypot(x - 127.5, y - 127.5) / 127.5; m = np.clip((1 - r) / .28, 0, 1); m = (m * m * (3 - 2 * m) * 255 + .5).astype("u1"); Image.merge("RGBA", [Image.fromarray(m)] * 4).save(A / "fade.tga")      # grey as well as alpha, whichever the mask reads
-    import icons                                                        # tools/icons.py: the game's own pictures (<out>/icons, from icons_peek.mjs) and outlines after them
+    import icons                                                        # tools/icons.py: outlines after the game's own pictures
     icons.svg(icons.ARROWS["b"][0], "", 64, fill=.4, line=9, halo=.6).save(A / "arrow.tga")
-    for d in ("game", "line"): (A / d).mkdir(exist_ok=True)
+    (A / "line").mkdir(exist_ok=True)                                   # the coloured ones are asked of the game: ns.game in Styles.lua
     for k in "inn flight bank auction mail repair stable class profession food reagent vendor dungeon portal lift tram boat zeppelin boss".split():
         _, src, col, o, n = icons.ICONS[k]; e = icons.svg(o, n, 64, icons.white(col), line=8); e.save(A / "line" / f"{k}.tga")
-        f = next((f for f in (OUT / "icons" / f"sheet-{src}_128.png", OUT / "icons" / f"sheet-{src}.png", OUT / "icons" / f"{src}.png") if f.exists()), None)
-        if f: g = Image.open(f).convert("RGBA"); g = g.crop(g.getbbox()); q = 60 / max(g.size); g = g.resize((round(g.width * q), round(g.height * q)), Image.LANCZOS); e = Image.new("RGBA", (64, 64)); e.paste(g, ((64 - g.width) // 2, (64 - g.height) // 2))
-        e.save(A / "game" / f"{k}.tga")
 if __name__ == "__main__":
     import shutil, collections; [shutil.rmtree(TO / d, ignore_errors=True) for d in ("Tiles", "Art")]; jobs, spaces = [], {}
     def space(p, zs): n, i = words(p, zs); spaces[p["key"]] = dict(u=float(p["u"]), v=float(p["v"]), w=p["w"], h=p["h"], names=n, icons=i, levels=[dict(r=float(r)) for r in p["levels"]]); L[p["key"]] = p["levels"]
