@@ -1,7 +1,2 @@
-# from the game: not ours to publish; tools/overlay_tiles.py makes them
-ForeverOverlayMap/Tiles/
-ForeverOverlayMap/Art/
-ForeverOverlayMap/Data.lua
 *.zip
-ForeverOverlayMap/Dungeons.lua
-ForeverOverlayMap/Masks.lua
+.DS_Store

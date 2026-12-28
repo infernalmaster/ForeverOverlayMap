@@ -114,7 +114,7 @@ The map-making scripts and this test are not in the repository yet. The order in
 - Regenerate `Masks.lua` if any tile changed.
 - Raise the version in `ForeverOverlayMap.toc`.
 - Say whether the update needs a restart (new pictures) or only `/reload`.
-- Check that the package contains the generated files that git ignores.
+- Push an annotated tag, for example `git tag -a v0.7.13` and `git push origin v0.7.13`. GitHub Actions checks the version and the Lua files, packs `ForeverOverlayMap.zip` and makes the release; the tag's message becomes its text.
 
 ## Open points
 
@@ -122,4 +122,4 @@ The map-making scripts and this test are not in the repository yet. The order in
 - `/fom cpu` has not been measured in game since 0.7.9.
 - Version 0.7.12 has passed the offline tests; no in-game report yet.
 - Lava in the open world is still in the water layer.
-- Licensing of the NPC places: QuestieDB says to treat content without a clear licence as "all rights reserved", while its team is fine with reuse under GPLv3. The MIT licence of this repository covers the code only, so this is still to be settled for release packages.
+- Licensing of the NPC places: QuestieDB says to treat content without a clear licence as "all rights reserved", while its team is fine with reuse under GPLv3. The MIT licence of this repository does not cover them, so this is still to be settled for release packages.

@@ -25,7 +25,7 @@ Both continents, Zephras Isle, all six capital cities, dungeons, raids and battl
 
 ## Install
 
-The addon needs map files that are made from the game's data. **They are not in this repository**, so a plain clone will not work in the game. Use a release package that contains `Tiles`, `Art`, `Data.lua`, `Dungeons.lua` and `Masks.lua`.
+Download `ForeverOverlayMap.zip` from [Releases](https://github.com/infernalmaster/ForeverOverlayMap/releases) and unpack it, or take the `ForeverOverlayMap` folder of this repository.
 
 1. Quit the game.
 2. If you have an older version, delete its `ForeverOverlayMap` folder. Your settings are kept elsewhere.
@@ -69,6 +69,8 @@ The show/hide key can be chosen in the settings window. All keys are under **Opt
 | `Styles.lua` | layers, ready styles, saved settings |
 | `Options.lua` | settings window and slash commands |
 | `Button.lua` | minimap icon |
+| `Tiles/`, `Data.lua`, `Dungeons.lua`, `Masks.lua` | the maps, made by scripts |
+| `Art/` | icons, the arrow, soft edges |
 
 How it works, what was tried and which problems were solved: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
 
@@ -81,6 +83,6 @@ How it works, what was tried and which problems were solved: [docs/DEVELOPMENT.m
 
 ## License
 
-The addon's own code is under the [MIT License](LICENSE). It does not cover the game's art and map data, the screenshots, or the NPC places from QuestieDB, which stay under their owners' terms.
+The addon's code and its map drawings are under the [MIT License](LICENSE). The drawings are our own, made from the shape of the game's world. The licence does not cover what belongs to others: the game itself, its icons (`Art/game`), the screenshots, and the NPC places from QuestieDB.
 
 World of Warcraft and its map data belong to Blizzard Entertainment. This addon is not affiliated with or endorsed by Blizzard.

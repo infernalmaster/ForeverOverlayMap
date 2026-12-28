@@ -1,0 +1,37 @@
+# A tag such as v0.7.13 makes a release with ForeverOverlayMap.zip, ready for Interface/AddOns and CurseForge.
+# The tag's message becomes the text of the release.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TAG: ${{ github.ref_name }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: The tag and the .toc name the same version
+        run: |
+          version=$(sed -n 's/^## Version: *//p' ForeverOverlayMap/ForeverOverlayMap.toc | tr -d '\r')
+          if [ "v$version" != "$TAG" ]; then echo "::error::tag $TAG, but the .toc says $version"; exit 1; fi
+      - name: Every file of the .toc is there and compiles under Lua 5.1, as in the game
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lua5.1
+          cd ForeverOverlayMap
+          luac5.1 -p $(grep -v '^#' ForeverOverlayMap.toc | tr -d '\r')
+          test -d Tiles/ek && test -d Tiles/kal && test -d Art/game && test -d Art/line
+      - name: Pack
+        run: |
+          cp LICENSE ForeverOverlayMap/
+          zip -X -r -q ForeverOverlayMap.zip ForeverOverlayMap
+          unzip -tq ForeverOverlayMap.zip
+          ls -l ForeverOverlayMap.zip
+      - name: Release
+        run: |
+          git fetch -q --force origin "refs/tags/$TAG:refs/tags/$TAG"
+          gh release create "$TAG" ForeverOverlayMap.zip --verify-tag --title "Forever Overlay Map ${TAG#v}" --notes-from-tag
