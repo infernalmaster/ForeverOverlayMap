@@ -122,4 +122,4 @@ The test is in `tests/`, the map-making scripts in `tools/` (see `tools/README.m
 - `/fom cpu` has not been measured in game since 0.7.9.
 - Version 0.7.12 has passed the offline tests; no in-game report yet.
 - Lava in the open world is still in the water layer.
-- Licensing of the borrowed places. Bosses, doors, lifts and portals come from GPL-3.0 projects. For NPCs, QuestieDB says to treat content without a clear licence as "all rights reserved", while its team is fine with reuse under GPLv3. The MIT licence of this repository does not cover them, so this is still to be settled for release packages.
+- Licensing of the borrowed places. Bosses, doors, lifts and portals come mostly from GPL-3.0 projects, which is why this one is under GPL-3.0 too. For NPCs, QuestieDB says to treat content without a clear licence as "all rights reserved", while its team is fine with reuse under GPLv3; ask them before a public release. The licence of Forever Dungeon Routes has not been checked.

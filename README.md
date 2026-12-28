@@ -84,6 +84,10 @@ How it works, what was tried and which problems were solved: [docs/DEVELOPMENT.m
 
 ## License
 
-The addon's code and its map drawings are under the [MIT License](LICENSE). The drawings are our own, made from the shape of the game's world. The licence does not cover what belongs to others: the game itself, its icons (`Art/game`), the screenshots, and the places of NPCs, bosses and transport from the projects named above.
+Copyright (C) 2026 Rostyslav Diachok
+
+The addon, its map drawings and the scripts are free software under the [GNU General Public License, version 3](LICENSE). They come without any warranty.
+
+The licence does not cover what belongs to others: the game itself, its icons (`Art/game`) and the screenshots. Places of NPCs, bosses and transport come from the projects named above and stay under their terms.
 
 World of Warcraft and its map data belong to Blizzard Entertainment. This addon is not affiliated with or endorsed by Blizzard.
