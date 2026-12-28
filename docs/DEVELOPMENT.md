@@ -100,7 +100,7 @@ A stand-in for the game's functions runs the addon outside the client. It is str
 
 It can also visit every dungeon storey, tour the open world, run random actions and measure garbage. It cannot show how the real client rounds pixels or how much CPU it uses. Those always need the game.
 
-The map-making scripts and this test are not in the repository yet. The order in which they run:
+The test is in `tests/`, the map-making scripts in `tools/` (see `tools/README.md` for the commands). The order in which the addon's own scripts run:
 
 1. `overlay_tiles.py`: open world and roofed cities, icons, `Data.lua`
 2. `overlay_dungeons.py`: dungeon storeys, `Dungeons.lua`
@@ -122,4 +122,4 @@ The map-making scripts and this test are not in the repository yet. The order in
 - `/fom cpu` has not been measured in game since 0.7.9.
 - Version 0.7.12 has passed the offline tests; no in-game report yet.
 - Lava in the open world is still in the water layer.
-- Licensing of the NPC places: QuestieDB says to treat content without a clear licence as "all rights reserved", while its team is fine with reuse under GPLv3. The MIT licence of this repository does not cover them, so this is still to be settled for release packages.
+- Licensing of the borrowed places. Bosses, doors, lifts and portals come from GPL-3.0 projects. For NPCs, QuestieDB says to treat content without a clear licence as "all rights reserved", while its team is fine with reuse under GPLv3. The MIT licence of this repository does not cover them, so this is still to be settled for release packages.

@@ -72,17 +72,18 @@ The show/hide key can be chosen in the settings window. All keys are under **Opt
 | `Tiles/`, `Data.lua`, `Dungeons.lua`, `Masks.lua` | the maps, made by scripts |
 | `Art/` | icons, the arrow, soft edges |
 
-How it works, what was tried and which problems were solved: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+How it works, what was tried and which problems were solved: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). The scripts that make the maps: [tools/README.md](tools/README.md).
 
 ## Credits
 
 - Camera constants measured by Starfall Trail (PxPerfectMike, MIT).
 - The idea of finding your place in a dungeon from on-screen markers: Dungeon Maps Navigation, MapUtils and One for All. The code here is our own.
 - Places of NPCs and mailboxes: [QuestieDB](https://github.com/Questie/QuestieDB).
+- Places of bosses, dungeon doors, lifts and portals, by way of Twinmap Forever: One for All (Smoergi, GPL-3.0-or-later), Forever Dungeon Routes, [CMaNGOS](https://github.com/cmangos) classic-db (GPL-3.0) and [Shortest Path Forever](https://github.com/cjber/shortest-path-forever) (GPL-3.0-or-later).
 - The map files were made with the help of the game-file readers of [Twinmap Forever](https://github.com/catubba/twinmap-forever) (GPL-3.0; not included here).
 
 ## License
 
-The addon's code and its map drawings are under the [MIT License](LICENSE). The drawings are our own, made from the shape of the game's world. The licence does not cover what belongs to others: the game itself, its icons (`Art/game`), the screenshots, and the NPC places from QuestieDB.
+The addon's code and its map drawings are under the [MIT License](LICENSE). The drawings are our own, made from the shape of the game's world. The licence does not cover what belongs to others: the game itself, its icons (`Art/game`), the screenshots, and the places of NPCs, bosses and transport from the projects named above.
 
 World of Warcraft and its map data belong to Blizzard Entertainment. This addon is not affiliated with or endorsed by Blizzard.
