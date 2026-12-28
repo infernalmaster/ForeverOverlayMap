@@ -1,0 +1,115 @@
+Forever Overlay Map is under the GNU General Public License, version 3 (see LICENSE).
+It has data from the projects below. Only places and names are taken, no code. The
+places of bosses, doors, lifts and portals came by way of Twinmap Forever
+(https://github.com/catubba/twinmap-forever, GPL-3.0).
+
+================================================================================
+Forever Dungeon Routes
+https://github.com/Checkov23/ForeverDungeonRoutes
+by Checkov23
+Used for: places of bosses in dungeons and raids (Dungeons.lua)
+================================================================================
+
+The data of versions 1.2.4 and 1.4.0 is under the MIT License, below. The data for
+Hyjal Summit and The Barrow Deeps is of version 1.7.3, under the
+GNU General Public License, version 3 or (at your option) any later version:
+https://www.gnu.org/licenses/gpl-3.0.html
+
+MIT License
+
+Copyright (c) 2026 Checkov23
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+Forever Simple World Map
+by Tarolg (CurseForge project 1728535)
+Used for: places of bosses and entrances (Dungeons.lua), by way of One for All
+================================================================================
+
+MIT License
+
+Copyright (c) 2026 Tarolg
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+================================================================================
+One for All
+by Smoergi
+Used for: places of bosses and entrances, the wings of dungeons (Dungeons.lua)
+================================================================================
+
+GNU General Public License, version 3 or (at your option) any later version:
+https://www.gnu.org/licenses/gpl-3.0.html
+
+================================================================================
+CMaNGOS classic-db and mangos-classic
+https://github.com/cmangos
+Used for: places of some bosses and dungeon doors, heights of bosses, lifts and
+portals
+================================================================================
+
+classic-db: GNU General Public License, version 3: https://www.gnu.org/licenses/gpl-3.0.html
+mangos-classic: GNU General Public License, version 2:
+https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
+
+================================================================================
+Shortest Path Forever
+https://github.com/cjber/shortest-path-forever
+by cjber
+Used for: places of ships, lifts and portals
+================================================================================
+
+GNU General Public License, version 3 or (at your option) any later version:
+https://www.gnu.org/licenses/gpl-3.0.html
+
+================================================================================
+MapUtils
+by D4KiR
+Used for: where the doors of the dungeons new in Forever stand in the world
+================================================================================
+
+Copyright (c) 2026 D4KiR
+
+GNU General Public License, version 3: https://www.gnu.org/licenses/gpl-3.0.html
+
+================================================================================
+QuestieDB
+https://github.com/Questie/QuestieDB
+Used for: places of NPCs and mailboxes (Data.lua)
+================================================================================
+
+See the project for its terms.
+

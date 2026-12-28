@@ -9,12 +9,14 @@ if [ "$before" = "$tag" ]; then echo "no version before $tag"; exit 0; fi
 root=$PWD
 zip="update-from-${before#v}.zip"
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
-changed() { git -c core.quotePath=off diff --no-renames --name-only --diff-filter="$1" "$before" HEAD -- ForeverOverlayMap LICENSE; }
+changed() { git -c core.quotePath=off diff --no-renames --name-only --diff-filter="$1" "$before" HEAD -- ForeverOverlayMap LICENSE THIRD-PARTY-LICENSES; }
 changed d > "$work/list"
 if [ ! -s "$work/list" ]; then echo "nothing has changed since $before"; exit 0; fi
 mkdir "$work/new"
 tar cf - -T "$work/list" | tar xf - -C "$work/new"
-if [ -f "$work/new/LICENSE" ]; then mkdir -p "$work/new/ForeverOverlayMap"; mv "$work/new/LICENSE" "$work/new/ForeverOverlayMap/"; fi # as in the full zip
+for f in LICENSE THIRD-PARTY-LICENSES; do # inside the folder, as in the full zip
+  if [ -f "$work/new/$f" ]; then mkdir -p "$work/new/ForeverOverlayMap"; mv "$work/new/$f" "$work/new/ForeverOverlayMap/"; fi
+done
 rm -f "$zip"
 (cd "$work/new" && zip -X -r -q "$root/$zip" ForeverOverlayMap)
 unzip -tq "$zip"

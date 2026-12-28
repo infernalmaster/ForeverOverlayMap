@@ -28,7 +28,7 @@ jobs:
           test -d Tiles/ek && test -d Tiles/kal && test -d Art/line
       - name: Pack
         run: |
-          cp LICENSE ForeverOverlayMap/
+          cp LICENSE THIRD-PARTY-LICENSES ForeverOverlayMap/
           zip -X -r -q ForeverOverlayMap.zip ForeverOverlayMap
           unzip -tq ForeverOverlayMap.zip
           ls -l ForeverOverlayMap.zip

@@ -89,8 +89,10 @@ How it works, what was tried and which problems were solved: [docs/DEVELOPMENT.m
 - Camera constants measured by Starfall Trail (PxPerfectMike, MIT).
 - The idea of finding your place in a dungeon from on-screen markers: Dungeon Maps Navigation, MapUtils and One for All. The code here is our own.
 - Places of NPCs and mailboxes: [QuestieDB](https://github.com/Questie/QuestieDB).
-- Places of bosses, dungeon doors, lifts and portals, by way of Twinmap Forever: One for All (Smoergi, GPL-3.0-or-later), Forever Dungeon Routes, [CMaNGOS](https://github.com/cmangos) classic-db (GPL-3.0) and [Shortest Path Forever](https://github.com/cjber/shortest-path-forever) (GPL-3.0-or-later).
+- Places of bosses, dungeon doors, lifts and portals, by way of Twinmap Forever: One for All (Smoergi, GPL-3.0-or-later), Forever Simple World Map (Tarolg, MIT), [Forever Dungeon Routes](https://github.com/Checkov23/ForeverDungeonRoutes) (Checkov23, MIT; its newest data GPL-3.0-or-later), MapUtils (D4KiR, GPL-3.0), [CMaNGOS](https://github.com/cmangos) classic-db (GPL-3.0) and [Shortest Path Forever](https://github.com/cjber/shortest-path-forever) (GPL-3.0-or-later).
 - The map files were made with the help of the game-file readers of [Twinmap Forever](https://github.com/catubba/twinmap-forever) (GPL-3.0; not included here).
+
+The notices of these projects: [THIRD-PARTY-LICENSES](THIRD-PARTY-LICENSES).
 
 ## License
 
