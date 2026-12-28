@@ -4,9 +4,8 @@ A see-through map drawn right over the game, with you in the middle. An addon fo
 
 Both continents, Zephras Isle, all six capital cities, dungeons, raids and battlegrounds, storey by storey. You see where you are going without opening a map.
 
-[![The map over the game in Ironforge; click to watch the video](docs/images/main.jpeg)](docs/images/main.mp4)
+https://github.com/user-attachments/assets/4325792f-9fff-4500-b305-6798380b6061
 
-*Click the picture to watch a short video.*
 
 | | |
 | --- | --- |
