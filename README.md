@@ -82,7 +82,7 @@ The show/hide key can be chosen in the settings window. All keys are under **Opt
 | `Tiles/`, `Data.lua`, `Dungeons.lua`, `Masks.lua` | the maps, made by scripts |
 | `Art/` | icons, the arrow, soft edges |
 
-How it works, what was tried and which problems were solved: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). The scripts that make the maps: [tools/README.md](tools/README.md).
+How it works, what was tried and which problems were solved: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md). The scripts that make the maps: [tools/README.md](tools/README.md). How to release: [docs/RELEASING.md](docs/RELEASING.md).
 
 ## Credits
 

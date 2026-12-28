@@ -119,13 +119,9 @@ The test is in `tests/`, the map-making scripts in `tools/` (see `tools/README.m
 4. `overlay_pack.py`: pack the tiles
 5. `overlay_masks.py`: `Masks.lua`; run it after every change to the tiles
 
-## Before a release
+## Releasing
 
-- Load the addon under Lua 5.1 and run the offline tests.
-- Regenerate `Masks.lua` if any tile changed.
-- Raise the version in `ForeverOverlayMap.toc`.
-- Say whether the update needs a restart (new pictures) or only `/reload`.
-- Push an annotated tag, for example `git tag -a v0.7.13` and `git push origin v0.7.13`. GitHub Actions checks the version and the Lua files, packs `ForeverOverlayMap.zip` and, with `tools/update_zip.sh`, the files changed since the version before, and makes the release; the tag's message becomes its text. The same zip and text then go to CurseForge, for the game versions of the `.toc`'s `## Interface`. If only that part fails, use "Re-run failed jobs"; the secret `CF_API_TOKEN` is a token from the author's settings on CurseForge.
+See [RELEASING.md](RELEASING.md).
 
 ## Open points
 
