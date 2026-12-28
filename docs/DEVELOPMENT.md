@@ -122,4 +122,4 @@ The map-making scripts and this test are not in the repository yet. The order in
 - `/fom cpu` has not been measured in game since 0.7.9.
 - Version 0.7.12 has passed the offline tests; no in-game report yet.
 - Lava in the open world is still in the water layer.
-- Licensing of the NPC places: QuestieDB says to treat content without a clear licence as "all rights reserved", while its team is fine with reuse under GPLv3. Settle this before choosing a licence for the generated data.
+- Licensing of the NPC places: QuestieDB says to treat content without a clear licence as "all rights reserved", while its team is fine with reuse under GPLv3. The MIT licence of this repository covers the code only, so this is still to be settled for release packages.

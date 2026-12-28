@@ -79,4 +79,8 @@ How it works, what was tried and which problems were solved: [docs/DEVELOPMENT.m
 - Places of NPCs and mailboxes: [QuestieDB](https://github.com/Questie/QuestieDB).
 - The map files were made with the help of the game-file readers of [Twinmap Forever](https://github.com/catubba/twinmap-forever) (GPL-3.0; not included here).
 
+## License
+
+The addon's own code is under the [MIT License](LICENSE). It does not cover the game's art and map data, the screenshots, or the NPC places from QuestieDB, which stay under their owners' terms.
+
 World of Warcraft and its map data belong to Blizzard Entertainment. This addon is not affiliated with or endorsed by Blizzard.
