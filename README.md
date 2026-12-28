@@ -1,0 +1,82 @@
+# Forever Overlay Map
+
+A see-through map drawn right over the game, with you in the middle. An addon for **World of Warcraft: Forever**.
+
+Both continents, Zephras Isle, all six capital cities, dungeons, raids and battlegrounds, storey by storey. You see where you are going without opening a map.
+
+![A dungeon map lying on the ground, seen as the camera sees it](docs/images/dungeon-by-camera.jpg)
+
+| Flat, in a city | By camera, in the open world |
+| --- | --- |
+| ![Ironforge, flat](docs/images/ironforge-flat.jpg) | ![Loch Modan, by camera](docs/images/loch-modan-by-camera.jpg) |
+
+*Pictures marked "Preview render" are the addon's map drawn over a screenshot outside the game.*
+
+## Features
+
+- **Three ways to lie:** flat, at a fixed tilt, or *by camera*, where the map lies on the ground and follows your view.
+- **North up or turning with you**, for the flat and tilted map.
+- **Dungeons, raids and battlegrounds:** 59 instances, a separate map for each storey.
+- **Icons:** flight masters, innkeepers, banks, mailboxes, trainers, vendors, bosses, portals and more. Each kind can be switched off; coloured or outlined.
+- **Ten ready styles**, or your own: colour, line and fill of every layer, opacity, zoom, map size.
+- **Separate settings** for outdoors and under a roof.
+
+![Both continents](docs/images/continents.jpg)
+
+## Install
+
+The addon needs map files that are made from the game's data. **They are not in this repository**, so a plain clone will not work in the game. Use a release package that contains `Tiles`, `Art`, `Data.lua`, `Dungeons.lua` and `Masks.lua`.
+
+1. Quit the game.
+2. If you have an older version, delete its `ForeverOverlayMap` folder. Your settings are kept elsewhere.
+3. Put the `ForeverOverlayMap` folder into `_forever_/Interface/AddOns`.
+4. Start the game. `/reload` is not enough: the game does not see new picture files until it is restarted.
+
+Made for client 1.60.1 (interface 16001). Unpacked, the addon takes about 330 MB on the disk.
+
+## Use
+
+Click the minimap icon to show or hide the map, right-click it for the settings, drag it to move it.
+
+| Command | What it does |
+| --- | --- |
+| `/fom` | open or close the settings |
+| `/fom show`, `/fom hide` | show or hide the map |
+| `/fom +`, `/fom -` | zoom in or out |
+| `/fom style` | next ready style |
+| `/fom flat`, `/fom fixed`, `/fom camera` | how the map lies |
+| `/fom turn` | turn with the character, or north up |
+| `/fom cpu` | measure ten seconds of play and print what each part of the addon costs |
+
+The show/hide key can be chosen in the settings window. All keys are under **Options > Keybindings > Forever Overlay Map**.
+
+![The settings window](docs/images/settings.jpg)
+
+## Good to know
+
+- **A tilted map costs CPU.** It has to be laid out again many times a second. A flat map that keeps north up costs the least. To make a tilted one cheaper, zoom in, lower *Updates a second*, or leave *Finer tiles* off.
+- **By camera** and **dungeons** borrow the game's waypoint for moments at a time, because the game tells addons neither the camera's angles nor your place in a dungeon. Your own waypoint or followed quest is given back.
+- **In a dungeon** the place is calculated, not given by the game. It needs a view ahead: with the camera pointing steeply down, the last known place stays.
+- Lava in the open world is still coloured as water. In cities and dungeons, lava, water and slime are separate layers.
+
+## Files
+
+| File | Contents |
+| --- | --- |
+| `Map.lua` | drawing: tiles, tilt, names, icons, the main loop |
+| `Camera.lua` | finds the camera's heading and pitch |
+| `Locate.lua` | finds the character inside dungeons |
+| `Styles.lua` | layers, ready styles, saved settings |
+| `Options.lua` | settings window and slash commands |
+| `Button.lua` | minimap icon |
+
+How it works, what was tried and which problems were solved: [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+
+## Credits
+
+- Camera constants measured by Starfall Trail (PxPerfectMike, MIT).
+- The idea of finding your place in a dungeon from on-screen markers: Dungeon Maps Navigation, MapUtils and One for All. The code here is our own.
+- Places of NPCs and mailboxes: [QuestieDB](https://github.com/Questie/QuestieDB).
+- The map files were made with the help of the game-file readers of [Twinmap Forever](https://github.com/catubba/twinmap-forever) (GPL-3.0; not included here).
+
+World of Warcraft and its map data belong to Blizzard Entertainment. This addon is not affiliated with or endorsed by Blizzard.

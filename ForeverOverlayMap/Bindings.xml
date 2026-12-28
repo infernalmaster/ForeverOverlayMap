@@ -1,0 +1,17 @@
+<Bindings>
+  <Binding name="FOREVEROVERLAYMAP_TOGGLE" category="Forever Overlay Map">
+    ForeverOverlayMap_Toggle()
+  </Binding>
+  <Binding name="FOREVEROVERLAYMAP_ZOOMIN" category="Forever Overlay Map">
+    ForeverOverlayMap_Zoom(1)
+  </Binding>
+  <Binding name="FOREVEROVERLAYMAP_ZOOMOUT" category="Forever Overlay Map">
+    ForeverOverlayMap_Zoom(-1)
+  </Binding>
+  <Binding name="FOREVEROVERLAYMAP_STYLE" category="Forever Overlay Map">
+    ForeverOverlayMap_NextStyle()
+  </Binding>
+  <Binding name="FOREVEROVERLAYMAP_TURN" category="Forever Overlay Map">
+    ForeverOverlayMap_Turn()
+  </Binding>
+</Bindings>
