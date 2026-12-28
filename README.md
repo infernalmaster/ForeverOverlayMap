@@ -4,6 +4,8 @@ A see-through map drawn right over the game, with you in the middle. An addon fo
 
 Both continents, Zephras Isle, all six capital cities, dungeons, raids and battlegrounds, storey by storey. You see where you are going without opening a map.
 
+**[Download on CurseForge](https://www.curseforge.com/wow/addons/forever-overlay-map)**
+
 https://github.com/user-attachments/assets/4325792f-9fff-4500-b305-6798380b6061
 
 
@@ -27,7 +29,9 @@ https://github.com/user-attachments/assets/4325792f-9fff-4500-b305-6798380b6061
 
 ## Install
 
-Download `ForeverOverlayMap.zip` from [Releases](https://github.com/infernalmaster/ForeverOverlayMap/releases) and unpack it, or take the `ForeverOverlayMap` folder of this repository.
+The easiest way is to install it from [CurseForge](https://www.curseforge.com/wow/addons/forever-overlay-map).
+
+To install it by hand, download `ForeverOverlayMap.zip` from [Releases](https://github.com/infernalmaster/ForeverOverlayMap/releases) and unpack it, or take the `ForeverOverlayMap` folder of this repository.
 
 1. Quit the game.
 2. If you have an older version, delete its `ForeverOverlayMap` folder. Your settings are kept elsewhere.
