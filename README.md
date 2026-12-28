@@ -4,13 +4,14 @@ A see-through map drawn right over the game, with you in the middle. An addon fo
 
 Both continents, Zephras Isle, all six capital cities, dungeons, raids and battlegrounds, storey by storey. You see where you are going without opening a map.
 
-![A dungeon map lying on the ground, seen as the camera sees it](docs/images/dungeon-by-camera.jpg)
+[![The map over the game in Ironforge; click to watch the video](docs/images/main.jpeg)](docs/images/main.mp4)
 
-| Flat, in a city | By camera, in the open world |
+*Click the picture to watch a short video.*
+
+| | |
 | --- | --- |
-| ![Ironforge, flat](docs/images/ironforge-flat.jpg) | ![Loch Modan, by camera](docs/images/loch-modan-by-camera.jpg) |
-
-*Pictures marked "Preview render" are the addon's map drawn over a screenshot outside the game.*
+| ![The map in Ironforge, by the Great Forge](docs/images/1-city.jpeg) | ![The map in Ironforge, above the lava](docs/images/2-lava.jpeg) |
+| ![The map in the snow at the Gates of Ironforge](docs/images/3-snow.jpeg) | ![The map in a stone hall of Ironforge](docs/images/4-stone-hall.jpeg) |
 
 ## Features
 
